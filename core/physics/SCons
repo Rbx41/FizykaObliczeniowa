@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+
+Import('env')
+
+my_incpath = []
+
+env.core_sources = env.core_sources + env.Object(
+    ['Physical.cpp',
+     'PhysicsComponent.cpp',
+     'PhysicsEngine.cpp',
+     'Particle.cpp',
+     'ForceField.cpp',
+     'ConstantForceField.cpp',
+     'ImpulseSolvers.cpp',
+     'PSParticles.cpp',
+     'PSUpdaters.cpp',
+     'PSGenerators.cpp',
+     'PSEmitter.cpp',
+     'PSForces.cpp',
+     'RigidBody.cpp',
+     'RigidBody2D.cpp',
+     'StaticBody2D.cpp'
+    ],
+    CPPPATH = my_incpath
+)

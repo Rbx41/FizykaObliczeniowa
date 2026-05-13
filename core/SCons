@@ -1,0 +1,20 @@
+#!/usr/bin/env python
+
+Import('env')
+
+my_incpath = []
+
+SConscript(['graphics/SCons', 
+            'transform/SCons', 
+            'physics/SCons',
+            'collision/SCons'
+            ])
+
+env.core_sources = env.core_sources + env.Object(
+    ['Application.cpp',
+     'Object.cpp',
+     'Component.cpp',
+     'GameObject.cpp',
+    ],
+    CPPPATH = my_incpath
+    )

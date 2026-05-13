@@ -1,0 +1,25 @@
+1. W core/graphics dodajemy moduł MultiDraw (MultiDraw.h, MultiDraw.cpp)
+  jako baza dla rysowania wielu instancji za pomocą jednego wywołania.
+  Modyfikujemy nieco Model.cpp dodając metody dostępowe.
+
+2. Dodajemy moduł ParticleEmitterModel (ParticleEmitterModel.h,
+  ParticleEmitterModel.cpp) odpowiedzialny za rysowanie cząstek
+  związanych z emiterem.
+
+3. Dodajemy odpowiednie wartości wyliczeń w GraphicalType.h i 
+  GraphicsComponentType.h.
+
+4. Modyfikujemy RenderEngine.cpp.
+  4.1 Dodajemy wektor wskaźników do komponentów graficznych typu
+    ParticleEmitterModel.
+  4.2 Dodajemy możliwość rejestracji i wyrejestrowywania komponentów
+    tego typu.
+  4.3 Dodajemu kod umożliwiający rysowanie komponentów tego typu, 
+    czyli odpowiedni shader i wywołanie funkcji rysującej.
+
+5. Dodajemy obiekt PSPointGenerator do modułu PSGenerators.
+
+6. Tworzymy gracza Player_06 z emiterem cząstek.
+
+7. Dodajemy aktualizację położenia emitera na bazie komponentu
+  transformacyjnego w PhysicsEngine::Update.
